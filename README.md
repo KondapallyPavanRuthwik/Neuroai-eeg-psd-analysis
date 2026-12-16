@@ -1,14 +1,18 @@
-# EEG Spectral Biomarker & Noise-Filtering Pipeline (MNE-Python)
+# NeuroAI EEG Signal Processing & ERP Topographic Mapping (MNE-Python)
 
-Reproducible computational neuroscience pipeline demonstrating automated EEG signal acquisition, bandpass filtering (1–40 Hz), and Power Spectral Density (PSD) quantification using **MNE-Python**.
+Reproducible computational neuroscience pipelines demonstrating automated EEG preprocessing, spectral biomarker quantification, and stimulus-locked Event-Related Potential (ERP) scalp mapping using **MNE-Python**.
 
-## Pipeline Overview
-1. **Data Ingestion:** Automated retrieval of multi-channel EEG/MEG recordings (`mne.datasets.sample`).
-2. **Signal Conditioning:** Channel selection (`eeg=True`, excluding bad channels) and zero-phase FIR bandpass filtering (`1.0–40.0 Hz`) to eliminate low-frequency movement drift and 50/60 Hz powerline interference.
-3. **Spectral Feature Extraction:** Computation of Power Spectral Density (`0–50 Hz`) highlighting canonical occipital/parietal Alpha-band oscillations (~8–12 Hz).
+## Repository Contents
+1. **`eeg_spectral_biomarker_pipeline.ipynb`** — Multi-channel EEG ingestion (`mne.datasets.sample`), bad-channel exclusion, zero-phase FIR bandpass filtering (`1.0–40.0 Hz`), and Power Spectral Density (PSD) analysis isolating canonical Alpha-band oscillations (`~8–12 Hz`).
+2. **`eeg_stimulus_erp_topomap.ipynb`** — Event-triggered epoching (`-0.2 s` to `+0.5 s`), baseline correction, trial averaging for left-ear auditory stimuli, and 2D spatial scalp topographic mapping (`50–250 ms`) capturing the canonical N100–P200 cortical response.
 
-## Output
+## Visual Outputs
+
+### 1. Power Spectral Density (1–40 Hz Filtered)
 ![EEG Power Spectral Density](eeg_psd_plot.png)
 
+### 2. Auditory Evoked Potential Scalp Topomaps (50–250 ms)
+![EEG Scalp Topomap](eeg_scalp_topomap.png)
+
 ## Quick Start
-Open `eeg_spectral_biomarker_pipeline.ipynb` in [Google Colab](https://colab.research.google.com/) and run all cells to reproduce the analysis.
+Open either `.ipynb` notebook in [Google Colab](https://colab.research.google.com/) and run all cells to reproduce the figures from scratch.
